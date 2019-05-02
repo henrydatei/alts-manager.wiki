@@ -1,4 +1,4 @@
-Die richtige Struktur der Datenbank ist essentiell. Wir empfehlen die Beispielhaften zu übernehmen, da wir nicht wissen was passiert, wenn man die Datenbanken leer lässt und auf die Webseite zugreift.
+Die richtige Struktur der Datenbank ist essentiell. Wir empfehlen die Beispieldaten mit zu übernehmen, da wir nicht wissen was passiert, wenn man die Datenbanken leer lässt und auf die Webseite zugreift.
 
 Das Projekt braucht genau eine Datenbank mit dem folgenden Tabellen:
 - `accounts`: enthält E-Mail, Passwort und Namen des Accounts
