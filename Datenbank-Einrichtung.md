@@ -1,0 +1,98 @@
+Die richtige Struktur der Datenbank ist essentiell. Wir empfehlen die Beispielhaften zu übernehmen, da wir nicht wissen was passiert, wenn man die Datenbanken leer lässt und auf die Webseite zugreift.
+
+Das Projekt braucht genau eine Datenbank mit dem folgenden Tabellen:
+- `accounts`: enthält E-Mail, Passwort und Namen des Accounts
+- `main_accounts`: enthält Namen der Main-Accounts. 
+- `alts`: speichert für jeden Account (auch Main-Accounts) und jeden Server den aktuellen Bann-Zustand
+- `removed_alts`: ein Papierkorb für Accounts
+
+### Die accounts-Datenbank
+```sql
+-- Erzeugen der Tabelle
+CREATE TABLE `accounts` (
+  `username` text NOT NULL,
+  `password` text NOT NULL,
+  `displayed_name` text NOT NULL,
+  `id` int(2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- Ein paar Beispiel-Accounts
+INSERT INTO `accounts` (`username`, `password`, `displayed_name`, `id`) VALUES('test1@gmail.com', '123456', 'test-account1', 1);
+INSERT INTO `accounts` (`username`, `password`, `displayed_name`, `id`) VALUES('test2@gmail.com', '123456', 'test-account2', 2);
+INSERT INTO `accounts` (`username`, `password`, `displayed_name`, `id`) VALUES('test3@gmail.com', '123456', 'test-account3', 3);
+INSERT INTO `accounts` (`username`, `password`, `displayed_name`, `id`) VALUES('test4@gmail.com', '123456', 'test-account4', 4);
+INSERT INTO `accounts` (`username`, `password`, `displayed_name`, `id`) VALUES('test5@gmail.com', '123456', 'test-account5', 5);
+
+-- Primary-Key
+ALTER TABLE `accounts` ADD PRIMARY KEY (`id`);
+```
+
+### Die main_accounts-Datenbank
+Die Spalte `only_friendlist` gibt an, ob dieser Account nicht auf der Hauptseite angezeigt werden soll, sondern nur in die Freundeslisten für den Hack-Client eingefügt werden soll.
+```sql
+-- Erzeugen der Tabelle
+CREATE TABLE `main_accounts` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `only_friendlist` int(1) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- Ein paar Beispiel-Accounts
+INSERT INTO `main_accounts` (`id`, `username`, `only_friendlist`) VALUES(1, 'Main1', 0);
+INSERT INTO `main_accounts` (`id`, `username`, `only_friendlist`) VALUES(2, 'Main2', 0);
+INSERT INTO `main_accounts` (`id`, `username`, `only_friendlist`) VALUES(3, 'Freund1', 1);
+INSERT INTO `main_accounts` (`id`, `username`, `only_friendlist`) VALUES(4, 'Freund2', 1);
+
+-- Primary-Key
+ALTER TABLE `accounts` ADD PRIMARY KEY (`id`);
+```
+
+### Die alts-Datenbank
+```sql
+-- Erzeugen der Tabelle
+CREATE TABLE `alts` (
+  `Main1` text DEFAULT NULL,
+  `Main2` text DEFAULT NULL,
+  `test-account1` text DEFAULT NULL,
+  `test-account2` text DEFAULT NULL,
+  `test-account3` text DEFAULT NULL,
+  `test-account4` text DEFAULT NULL,
+  `test-account5` text DEFAULT NULL,
+  `server` text NOT NULL,
+  `id` int(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- Ein paar Beispiel-Accounts
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'UberMC', 11);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'GommeHD', 16);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Rewinside', 17);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Hypixel', 18);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Shotbow', 19);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Hive', 20);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'RandyMC', 25);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'CubeCraftGames', 27);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'MineSucht', 32);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'MC Brawl', 38);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Twerion.net', 41);
+INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-account3`, `test-account4`, `test-account5`, `server`, `id`) VALUES(NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Mineplex', 43);
+
+-- Primary-Key
+ALTER TABLE `alts` ADD PRIMARY KEY (`id`), ADD UNIQUE KEY `id` (`id`);
+```
+
+### Die removed_alts-Datenbank
+```sql
+-- Erzeugen der Tabelle
+CREATE TABLE `removed_alts` (
+  `id` int(4) NOT NULL,
+  `username` text NOT NULL,
+  `password` text NOT NULL,
+  `displayed_name` text NOT NULL,
+  `date` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- Beispiel-Einträge sind nicht notwendig
+
+-- Primary-Key
+ALTER TABLE `accounts` ADD PRIMARY KEY (`id`);
+```
