@@ -5,5 +5,5 @@ Diese Funktion gibt die Anzahl an permanent gebannten, temporär gebannten und f
 
 ### Beispiel
 ```bash
-curl http://henrydatei.bplaced.net/alts/api/getStatsForServer.php?server=GommeHD
+curl "http://deine-domain.de/alts/api/getStatsForServer.php?server=GommeHD"
 ```
