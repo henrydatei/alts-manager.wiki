@@ -1,0 +1,3 @@
+Eine Funktion, die wir speziell für unseren Account-Checker geschrieben haben. Dieser Checker lädt eine Datei mit dem Namen `out.txt` auf unseren Webserver und ruft dann dieses Skript auf. Es sucht in dieser Datei die funktionierenden Accounts raus und importiert diese in die Datenbank.
+
+Es ist es sehr schwer zu beschreiben, wie diese `out.txt`-Datei aussehen muss, da dieser Checker sehr alt ist und ich bis heute diesen nie wieder umgeschrieben habe. Aber vielleicht in Zukunft 😄
