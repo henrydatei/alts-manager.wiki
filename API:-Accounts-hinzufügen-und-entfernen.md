@@ -1,4 +1,4 @@
-Mit diesen Funktionen kannst du Accounts (keine Main-Accounts) hinzufügen und entfernen. Achte bitte darauf, dass diese Funktionen nicht über http://deine-domain.de/alts/api ansprechbar sind, sondern über http://deine-domain.de/alts/newAlt bzw. http://deine-domain.de/alts/removeAlt.
+Mit diesen Funktionen kannst du Accounts (keine Main-Accounts) hinzufügen und entfernen. Achte bitte darauf, dass diese Funktionen nicht über `http://deine-domain.de/alts/api` ansprechbar sind, sondern über `http://deine-domain.de/alts/newAlt` bzw. `http://deine-domain.de/alts/removeAlt.`
 
 ### Parameter für newServer
 
