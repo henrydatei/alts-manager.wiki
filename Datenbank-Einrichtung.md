@@ -5,6 +5,7 @@ Das Projekt braucht genau eine Datenbank mit dem folgenden Tabellen:
 - `main_accounts`: enthält Namen der Main-Accounts. 
 - `alts`: speichert für jeden Account (auch Main-Accounts) und jeden Server den aktuellen Bann-Zustand
 - `removed_alts`: ein Papierkorb für Accounts
+- `histroy`: speichert alle Änderungen an der `alts`-Tabelle
 
 ### Die accounts-Datenbank
 ```sql
@@ -95,4 +96,28 @@ CREATE TABLE `removed_alts` (
 
 -- Primary-Key
 ALTER TABLE `accounts` ADD PRIMARY KEY (`id`);
+```
+
+### Die history-Datenbank
+```sql
+-- Erzeugen der Tabelle
+CREATE TABLE `history` (
+  `id` int(10) NOT NULL,
+  `datum` varchar(10) NOT NULL,
+  `uhrzeit` varchar(8) NOT NULL,
+  `ip` varchar(15) NOT NULL,
+  `useragent` text DEFAULT NULL,
+  `account` varchar(50) DEFAULT NULL,
+  `action` varchar(50) NOT NULL,
+  `alt` varchar(50) DEFAULT NULL COMMENT 'altaenderung, bannaenderung',
+  `main` int(1) DEFAULT NULL COMMENT 'altaenderung',
+  `bann_vorher` varchar(30) DEFAULT NULL COMMENT 'bannaenderung',
+  `bann_nachher` varchar(30) DEFAULT NULL COMMENT 'bannaenderung',
+  `server` varchar(50) DEFAULT NULL COMMENT 'serveraenderung'
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- Beispiel-Einträge sind nicht notwendig
+
+-- Primary-Key
+ALTER TABLE `history` ADD PRIMARY KEY (`id`);
 ```
