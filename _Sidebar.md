@@ -14,3 +14,4 @@
 - [getStatsForServer](https://github.com/henrydatei/alts-manager/wiki/API:-getStatsForServer)
 
 # History
+- [Eine kurze Geschichte des alt-managers](https://github.com/henrydatei/alts-manager/wiki/Eine-kurze-Geschichte-des-alt-managers)
