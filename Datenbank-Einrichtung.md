@@ -105,7 +105,7 @@ CREATE TABLE `history` (
   `id` int(10) NOT NULL,
   `datum` varchar(10) NOT NULL,
   `uhrzeit` varchar(8) NOT NULL,
-  `ip` varchar(15) NOT NULL,
+  `ip` varchar(50) NOT NULL,
   `useragent` text DEFAULT NULL,
   `account` varchar(50) DEFAULT NULL,
   `action` varchar(50) NOT NULL,
