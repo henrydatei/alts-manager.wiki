@@ -95,7 +95,7 @@ CREATE TABLE `removed_alts` (
 -- Beispiel-Einträge sind nicht notwendig
 
 -- Primary-Key
-ALTER TABLE `accounts` ADD PRIMARY KEY (`id`);
+ALTER TABLE `removed_alts` ADD PRIMARY KEY (`id`);
 ```
 
 ### Die history-Datenbank
