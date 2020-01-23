@@ -26,6 +26,7 @@ INSERT INTO `accounts` (`username`, `password`, `displayed_name`, `id`) VALUES('
 
 -- Primary-Key
 ALTER TABLE `accounts` ADD PRIMARY KEY (`id`);
+ALTER TABLE `accounts` CHANGE `id` `id` INT(2) NOT NULL AUTO_INCREMENT;
 ```
 
 ### Die main_accounts-Datenbank
@@ -46,6 +47,7 @@ INSERT INTO `main_accounts` (`id`, `username`, `only_friendlist`) VALUES(4, 'Fre
 
 -- Primary-Key
 ALTER TABLE `main_accounts` ADD PRIMARY KEY (`id`);
+ALTER TABLE `main_accounts` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
 ```
 
 ### Die alts-Datenbank
@@ -79,6 +81,7 @@ INSERT INTO `alts` (`Main1`, `Main2`, `test-account1`, `test-account2`, `test-ac
 
 -- Primary-Key
 ALTER TABLE `alts` ADD PRIMARY KEY (`id`), ADD UNIQUE KEY `id` (`id`);
+ALTER TABLE `alts` CHANGE `id` `id` INT(10) NOT NULL AUTO_INCREMENT;
 ```
 
 ### Die removed_alts-Datenbank
@@ -96,6 +99,7 @@ CREATE TABLE `removed_alts` (
 
 -- Primary-Key
 ALTER TABLE `removed_alts` ADD PRIMARY KEY (`id`);
+ALTER TABLE `removed_alts` CHANGE `id` `id` INT(4) NOT NULL AUTO_INCREMENT;
 ```
 
 ### Die history-Datenbank
@@ -120,4 +124,5 @@ CREATE TABLE `history` (
 
 -- Primary-Key
 ALTER TABLE `history` ADD PRIMARY KEY (`id`);
+ALTER TABLE `history` CHANGE `id` `id` INT(10) NOT NULL AUTO_INCREMENT;
 ```
