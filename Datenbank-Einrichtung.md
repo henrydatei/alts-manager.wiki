@@ -45,7 +45,7 @@ INSERT INTO `main_accounts` (`id`, `username`, `only_friendlist`) VALUES(3, 'Fre
 INSERT INTO `main_accounts` (`id`, `username`, `only_friendlist`) VALUES(4, 'Freund2', 1);
 
 -- Primary-Key
-ALTER TABLE `accounts` ADD PRIMARY KEY (`id`);
+ALTER TABLE `main_accounts` ADD PRIMARY KEY (`id`);
 ```
 
 ### Die alts-Datenbank
